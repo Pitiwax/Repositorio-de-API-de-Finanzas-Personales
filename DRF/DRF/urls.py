@@ -21,3 +21,4 @@ urlpatterns = [
     path('admin/', admin.site.urls), 
     path('', include('finanzas_personales.urls')), # Esto conecta tu app a la raíz del sitio
 ]
+handler404 = 'django.views.defaults.page_not_found'
