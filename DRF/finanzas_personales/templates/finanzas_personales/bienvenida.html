@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas Personales — Premium Dashboard</title>
+    <!-- Cargamos fuentes elegantes desde Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos base con look de app moderna de USA */
+        :root {
+            --bg-principal: #09090b;
+            --tarjeta-glass: rgba(18, 18, 24, 0.7);
+            --borde-glass: rgba(255, 255, 255, 0.08);
+            --verde-premium: #10b981;
+            --verde-glow: rgba(16, 185, 129, 0.15);
+            --texto-blanco: #f4f4f5;
+            --texto-gris: #a1a1aa;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Esferas de luz sutiles de fondo (Efecto Aurora muy usado en apps caras) */
+        .aurora-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(0,0,0,0) 70%);
+            top: -10%;
+            right: -10%;
+            z-index: 1;
+        }
+        .aurora-bg-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, rgba(0,0,0,0) 70%);
+            bottom: -20%;
+            left: -10%;
+            z-index: 1;
+        }
+
+        /* Contenedor principal con efecto cristal */
+        .dashboard-hero {
+            position: relative;
+            z-index: 2;
+            background: var(--tarjeta-glass);
+            border: 1px solid var(--borde-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px 60px;
+            border-radius: 28px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        /* Badge superior sutil */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--texto-blanco);
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--verde-premium);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--verde-premium);
+        }
+
+        /* Títulos limpios y tipografía pesada */
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitulo {
+            font-size: 1.15rem;
+            color: var(--texto-gris);
+            line-height: 1.6;
+            margin: 0 0 40px 0;
+            font-weight: 300;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Grid simulando datos del balance financiero */
+        .preview-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .mini-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .mini-card-label {
+            font-size: 0.8rem;
+            color: var(--texto-gris);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .mini-card-value {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--texto-blanco);
+        }
+
+        .mini-card-value.positive {
+            color: var(--verde-premium);
+        }
+
+        /* Botón de acción con estilo Apple / Stripe */
+        .btn-principal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--texto-blanco);
+            color: var(--bg-principal);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 16px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+            width: 80%;
+        }
+
+        .btn-principal:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer discreto */
+        .footer-text {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondos difuminados de ambiente -->
+    <div class="aurora-bg"></div>
+    <div class="aurora-bg-2"></div>
+
+    <!-- Bloque de contenido -->
+    <div class="dashboard-hero">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            DRF ENGINE ACTIVE
+        </div>
+        
+        <h1>Finanzas <br><span style="color: #fff;">Personales</span></h1>
+        <p class="subtitulo">Una plataforma minimalista y de alto rendimiento diseñada para gestionar tu capital con precisión matemática.</p>
+        
+        <!-- Simulación de interfaz ejecutándose -->
+        <div class="preview-stats">
+            <div class="mini-card">
+                <div class="mini-card-label">Net Worth</div>
+                <div class="mini-card-value">$42,850.00</div>
+            </div>
+            <div class="mini-card">
+                <div class="mini-card-label">Monthly Growth</div>
+                <div class="mini-card-value positive">+12.4%</div>
+            </div>
+        </div>
+
+        <a href="#" class="btn-principal">Entrar al Sistema</a>
+        
+        <div class="footer-text">SECURE PORTAL // POWERED BY DJANGO REST FRAMEWORK</div>
+    </div>
+
+</body>
+</html>
