@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Finanzas Personales — Premium Dashboard{% endblock %}</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-principal: #09090b;
+            --tarjeta-glass: rgba(18, 18, 24, 0.7);
+            --borde-glass: rgba(255, 255, 255, 0.08);
+            --verde-premium: #10b981;
+            --rojo-error: #ef4444;
+            --naranja-error: #f97316;
+            --texto-blanco: #f4f4f5;
+            --texto-gris: #a1a1aa;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        /* --- NAVBAR GLASSMORPHIC FIJA --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(9, 9, 11, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--borde-glass);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: var(--texto-blanco);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--texto-gris);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover { color: var(--texto-blanco); }
+
+        .nav-btn-api {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--borde-glass);
+            color: var(--texto-blanco);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn-api:hover {
+            background: var(--texto-blanco);
+            color: var(--bg-principal);
+        }
+
+        .aurora-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            top: 5%;
+            right: -10%;
+            z-index: 1;
+        }
+
+        /* --- HERO CONTAINER --- */
+        .dashboard-hero {
+            position: relative;
+            z-index: 2;
+            background: var(--tarjeta-glass);
+            border: 1px solid var(--borde-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px 60px;
+            border-radius: 28px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .btn-principal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--texto-blanco);
+            color: var(--bg-principal);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 14px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .btn-principal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo">
+            <!-- Movimos la lógica a la etiqueta con 'style' en línea -->
+            <div class="badge-dot" style="background-color: {% block dot_color %}var(--verde-premium){% endblock %}; box-shadow: 0 0 8px {% block dot_glow %}var(--verde-premium){% endblock %};"></div> 
+            Finanzas Engine
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/admin/" class="nav-link">Administración</a>
+        </div>
+        <a href="/api/" class="nav-btn-api">Explorar API REST</a>
+    </nav>
+
+    <!-- Movimos el gradiente radial a la etiqueta con 'style' en línea -->
+    <div class="aurora-bg" style="background: {% block aurora_color %}radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(0,0,0,0) 70%){% endblock %};"></div>
+
+    <!-- Bloque central de inyección -->
+    {% block content %}{% endblock %}
+
+</body>
+</html>

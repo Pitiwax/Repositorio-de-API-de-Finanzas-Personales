@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}500 — Error del Servidor{% endblock %}
+{% block dot_color %}var(--naranja-error){% endblock %}
+{% block dot_glow %}var(--naranja-error){% endblock %}
+{% block aurora_color %}radial-gradient(circle, rgba(249, 115, 22, 0.06) 0%, rgba(0,0,0,0) 70%){% endblock %}
+
+{% block content %}
+<div class="dashboard-hero" style="max-width: 500px;">
+    <div style="font-size: 5.5rem; font-weight: 700; margin: 0; background: linear-gradient(180deg, #ffffff 0%, var(--naranja-error) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -2px;">500</div>
+    <h2 style="font-size: 1.4rem; margin: 10px 0 15px 0; font-weight: 600;">Interrupción del Core de Datos</h2>
+    <p style="color: var(--texto-gris); font-size: 0.95rem; line-height: 1.6; margin-bottom: 35px; font-weight: 300;">El servidor experimentó una falla interna al compilar la solicitud. Las billeteras de datos se encuentran a salvo.</p>
+    <a href="/" class="btn-principal">Reintentar Conexión</a>
+</div>
+{% endblock %}

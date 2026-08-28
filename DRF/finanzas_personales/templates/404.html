@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}404 — Página No Encontrada{% endblock %}
+{% block dot_color %}var(--rojo-error){% endblock %}
+{% block dot_glow %}var(--rojo-error){% endblock %}
+{% block aurora_color %}radial-gradient(circle, rgba(239, 68, 68, 0.06) 0%, rgba(0,0,0,0) 70%){% endblock %}
+
+{% block content %}
+<div class="dashboard-hero" style="max-width: 500px;">
+    <div style="font-size: 5.5rem; font-weight: 700; margin: 0; background: linear-gradient(180deg, #ffffff 0%, var(--rojo-error) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -2px;">404</div>
+    <h2 style="font-size: 1.4rem; margin: 10px 0 15px 0; font-weight: 600;">Ruta Financiera Inexistente</h2>
+    <p style="color: var(--texto-gris); font-size: 0.95rem; line-height: 1.6; margin-bottom: 35px; font-weight: 300;">La dirección a la que intentas acceder no se encuentra mapeada en los esquemas de nuestra URLconf segura.</p>
+    <a href="/" class="btn-principal">Volver al Dashboard</a>
+</div>
+{% endblock %}
