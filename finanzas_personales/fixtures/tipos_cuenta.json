@@ -1,0 +1,35 @@
+[
+    {
+        "model": "finanzas_personales.tipocuenta",
+        "pk": 1,
+        "fields": {
+            "nombre": "Efectivo",
+            "descripcion": "Dinero físico en billetera o caja chica",
+            "habilitado": true,
+            "created_at": "2026-10-23 02:45:00",
+            "updated_at": "2026-10-23 02:45:00"
+        }
+    },
+    {
+        "model": "finanzas_personales.tipocuenta",
+        "pk": 2,
+        "fields": {
+            "nombre": "Débito / Cuenta Bancaria",
+            "descripcion": "Cuentas corrientes, vista o de ahorro",
+            "habilitado": true,
+            "created_at": "2026-10-23 02:45:00",
+            "updated_at": "2026-10-23 02:45:00"
+        }
+    },
+    {
+        "model": "finanzas_personales.tipocuenta",
+        "pk": 3,
+        "fields": {
+            "nombre": "Tarjeta de Crédito",
+            "descripcion": "Líneas de crédito bancarias o comerciales",
+            "habilitado": true,
+            "created_at": "2026-10-23 02:45:00",
+            "updated_at": "2026-10-23 02:45:00"
+        }
+    }
+]
