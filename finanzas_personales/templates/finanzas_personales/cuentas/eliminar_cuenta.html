@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Cuenta{% endblock %}
+
+{% block content %}
+<h3>Confirmar Eliminación</h3>
+<br>
+
+<div class="alert alert-danger">
+    ¿Estás seguro de que deseas eliminar permanentemente la cuenta <strong>"{{ object.nombre }}"</strong> (Balance: ${{ object.balance_inicial }})?
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <a href="{% url 'listado_cuentas' %}" class="btn btn-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+</form>
+{% endblock %}

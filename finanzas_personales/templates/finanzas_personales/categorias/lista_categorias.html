@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Categorías{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Listado de Categorías</h3>
+    <a href="{% url 'crear_categoria' %}" class="btn btn-primary">Agregar Categoría</a>
+</div>
+
+<table class="table table-dark table-striped table-hover align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for registro in object_list %}
+        <tr>
+            <td>{{ registro.id }}</td>
+            <td>{{ registro.nombre }}</td>
+            <td>
+                {% if registro.tipo == 'INGRESO' %}
+                    <span class="badge bg-success">Ingreso</span>
+                {% else %}
+                    <span class="badge bg-danger">Egreso</span>
+                {% endif %}
+            </td>
+            <td>{{ registro.descripcion|default:"--" }}</td>
+            <td>
+                {% if registro.habilitado %}
+                    <span class="badge bg-success">Habilitado</span>
+                {% else %}
+                    <span class="badge bg-secondary">Deshabilitado</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'detalle_categoria' registro.pk %}" class="btn btn-info btn-sm">Detalle</a>
+                <a href="{% url 'editar_categoria' registro.pk %}" class="btn btn-warning btn-sm">Editar</a>
+                {% if registro.habilitado %}
+                    <button type="button" class="btn btn-secondary btn-sm cambiar-estado"
+                        data-url="{% url 'deshabilitar_categoria' registro.pk %}"
+                        data-current="true">Deshabilitar</button>
+                {% else %}
+                    <button type="button" class="btn btn-success btn-sm cambiar-estado"
+                        data-url="{% url 'deshabilitar_categoria' registro.pk %}"
+                        data-current="false">Habilitar</button>
+                {% endif %}
+                <a href="{% url 'eliminar_categoria' registro.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center">No se encontraron categorías registradas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% csrf_token %}
+{% endblock %}
+
+{% block scripts_pie %}
+<script>
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.cambiar-estado');
+        if (!button) return;
+
+        const nextState = button.dataset.current !== 'true';
+        const formData = new FormData();
+        formData.append('habilitado', nextState);
+
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        fetch(button.dataset.url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                alert('No fue posible cambiar el estado del registro.');
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    });
+</script>
+{% endblock %}

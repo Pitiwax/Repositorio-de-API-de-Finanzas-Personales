@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Tipo de Cuenta{% endblock %}
+
+{% block content %}
+<h3>Detalle Tipo de Cuenta</h3>
+<br>
+
+<div class="card bg-dark border-secondary mb-3">
+    <div class="card-header fw-bold">{{ object.nombre }}</div>
+    <div class="card-body">
+        <p class="card-text"><strong>ID:</strong> {{ object.id }}</p>
+        <p class="card-text"><strong>Descripción:</strong> {{ object.descripcion|default:"--" }}</p>
+        <p class="card-text"><strong>Estado:</strong> {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</p>
+        <p class="card-text"><strong>Fecha Creación:</strong> {{ object.created_at }}</p>
+
+        <a href="{% url 'listado_tipos_cuenta' %}" class="btn btn-secondary">Volver</a>
+        <a href="{% url 'editar_tipo_cuenta' object.id %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'eliminar_tipo_cuenta' object.id %}" class="btn btn-danger">Eliminar</a>
+    </div>
+</div>
+{% endblock %}

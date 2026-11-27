@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Presupuesto{% endblock %}
+
+{% block content %}
+<h3>Detalle de Presupuesto</h3>
+<br>
+
+<div class="card bg-dark border-secondary mb-3">
+    <div class="card-header fw-bold">Presupuesto #{{ object.id }} — {{ object.categoria.nombre }}</div>
+    <div class="card-body">
+        <p class="card-text"><strong>Categoría:</strong> {{ object.categoria.nombre }}</p>
+        <p class="card-text"><strong>Monto Límite:</strong> ${{ object.monto_limite }}</p>
+        <p class="card-text"><strong>Fecha Inicio:</strong> {{ object.fecha_inicio }}</p>
+        <p class="card-text"><strong>Fecha Fin:</strong> {{ object.fecha_fin }}</p>
+        <p class="card-text"><strong>Estado:</strong> {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</p>
+
+        <a href="{% url 'listado_presupuestos' %}" class="btn btn-secondary">Volver</a>
+        <a href="{% url 'editar_presupuesto' object.id %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'eliminar_presupuesto' object.id %}" class="btn btn-danger">Eliminar</a>
+    </div>
+</div>
+{% endblock %}

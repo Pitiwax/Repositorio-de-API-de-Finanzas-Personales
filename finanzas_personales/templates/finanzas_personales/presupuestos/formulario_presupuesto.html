@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Editar{% else %}Crear{% endif %} Presupuesto{% endblock %}
+
+{% block content %}
+<h3>{% if object %}Editar{% else %}Agregar{% endif %} Presupuesto</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="id_categoria" class="form-label">Categoría:</label>
+                {{ form.categoria }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="id_monto_limite" class="form-label">Monto Límite:</label>
+                {{ form.monto_limite }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="id_fecha_inicio" class="form-label">Fecha Inicio:</label>
+                {{ form.fecha_inicio }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="id_fecha_fin" class="form-label">Fecha Fin:</label>
+                {{ form.fecha_fin }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <a href="{% url 'listado_presupuestos' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts_pie %}{% endblock %}

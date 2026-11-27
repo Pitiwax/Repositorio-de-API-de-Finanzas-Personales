@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Editar{% else %}Crear{% endif %} Cuenta{% endblock %}
+
+{% block content %}
+<h3>{% if object %}Editar{% else %}Agregar{% endif %} Cuenta Financiera</h3>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="id_nombre" class="form-label">Nombre de la Cuenta:</label>
+                {{ form.nombre }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="id_tipo_cuenta" class="form-label">Tipo de Cuenta:</label>
+                {{ form.tipo_cuenta }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="id_balance_inicial" class="form-label">Balance Inicial:</label>
+                {{ form.balance_inicial }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <a href="{% url 'listado_cuentas' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts_pie %}{% endblock %}

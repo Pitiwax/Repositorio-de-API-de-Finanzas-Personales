@@ -12,12 +12,16 @@ str_descripcion = "Descripción"
 str_monto = "Monto"
 str_fecha = "Fecha"
 
+
 class TipoCuenta(models.Model):
     nombre = models.CharField(str_nombre, max_length=50, null=False)
     descripcion = models.CharField(str_descripcion, max_length=255, null=True)
     habilitado = models.BooleanField(int_habilitado, default=True, null=False)
     created_at = models.DateTimeField(fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(fecha_actualizacion, auto_now=True)
+
+    def __str__(self):
+        return self.nombre
 
     class Meta:
         db_table_comment = "Tipos de cuentas financieras disponibles (Efectivo, Débito, Crédito)."
@@ -31,6 +35,9 @@ class Cuenta(models.Model):
     created_at = models.DateTimeField(fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(fecha_actualizacion, auto_now=True)
 
+    def __str__(self):
+        return f"{self.nombre} (${self.balance_inicial})"
+
     class Meta:
         db_table_comment = "Cuentas financieras específicas pertenecientes al usuario."
 
@@ -42,6 +49,9 @@ class Categoria(models.Model):
     habilitado = models.BooleanField(int_habilitado, default=True, null=False)
     created_at = models.DateTimeField(fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(fecha_actualizacion, auto_now=True)
+
+    def __str__(self):
+        return f"{self.nombre} ({self.tipo})"
 
     class Meta:
         db_table_comment = "Categorías globales para clasificar los movimientos de dinero."
@@ -57,6 +67,9 @@ class Transaccion(models.Model):
     created_at = models.DateTimeField(fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(fecha_actualizacion, auto_now=True)
 
+    def __str__(self):
+        return f"{self.categoria.nombre} - ${self.monto} ({self.fecha})"
+
     class Meta:
         db_table_comment = "Registro de ingresos y egresos de dinero vinculados a una cuenta y categoría."
 
@@ -69,6 +82,9 @@ class Presupuesto(models.Model):
     habilitado = models.BooleanField(int_habilitado, default=True, null=False)
     created_at = models.DateTimeField(fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(fecha_actualizacion, auto_now=True)
+
+    def __str__(self):
+        return f"{self.categoria.nombre} - Límite: ${self.monto_limite}"
 
     class Meta:
         db_table_comment = "Límites de gastos mensuales asignados por categoría."

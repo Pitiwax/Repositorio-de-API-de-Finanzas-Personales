@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Transacción{% endblock %}
+
+{% block content %}
+<h3>Detalle de Transacción</h3>
+<br>
+
+<div class="card bg-dark border-secondary mb-3">
+    <div class="card-header fw-bold">Transacción #{{ object.id }} — {{ object.categoria.nombre }}</div>
+    <div class="card-body">
+        <p class="card-text"><strong>Cuenta:</strong> {{ object.cuenta.nombre }}</p>
+        <p class="card-text"><strong>Categoría:</strong> {{ object.categoria.nombre }} ({{ object.categoria.tipo }})</p>
+        <p class="card-text"><strong>Monto:</strong> ${{ object.monto }}</p>
+        <p class="card-text"><strong>Fecha:</strong> {{ object.fecha }}</p>
+        <p class="card-text"><strong>Descripción:</strong> {{ object.descripcion|default:"--" }}</p>
+        <p class="card-text"><strong>Estado:</strong> {% if object.habilitado %}Habilitado{% else %}Deshabilitado{% endif %}</p>
+
+        <a href="{% url 'listado_transacciones' %}" class="btn btn-secondary">Volver</a>
+        <a href="{% url 'editar_transaccion' object.id %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'eliminar_transaccion' object.id %}" class="btn btn-danger">Eliminar</a>
+    </div>
+</div>
+{% endblock %}
